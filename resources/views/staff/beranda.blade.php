@@ -1,6 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Beranda')
 @section('content')
+<style>
+    .ph.ada-gambar::after{content:none !important;display:none !important}
+    .ph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+</style>
+@php $rp = fn ($n) => \App\Support\Fmt::rp($n); @endphp
 @php $rp = fn ($n) => \App\Support\Fmt::rp($n); @endphp
 
 <section class="hero">
@@ -14,7 +19,9 @@
     <div>
         @if ($featured)
             <div class="featured">
-                <div class="ph"></div>
+                <div class="ph {{ $featured->gambar_url ? 'ada-gambar' : '' }}">
+                    @if ($featured->gambar_url)<img src="{{ $featured->gambar_url }}" alt="{{ $featured->nama_menu }}">@endif
+                </div>
                 <div>
                     <div class="date">{{ \App\Support\Fmt::tanggal() }}</div>
                     <h3>{{ $featured->nama_menu }}</h3>
@@ -51,7 +58,9 @@
             @foreach ($populer as $m)
                 <div class="pop-item f-item" data-id="{{ $m->id }}" data-q="{{ strtolower($m->nama_menu) }}"
                      data-low="{{ $m->stok < config('masboy.stok_menipis') ? 1 : 0 }}">
-                    <div class="ph"></div>
+                    <div class="ph {{ $m->gambar_url ? 'ada-gambar' : '' }}">
+                        @if ($m->gambar_url)<img src="{{ $m->gambar_url }}" alt="{{ $m->nama_menu }}" loading="lazy">@endif
+                    </div>
                     <div>
                         <b>{{ $m->nama_menu }}</b>
                         <span>{{ $rp($m->harga) }} · stok {{ $m->stok }}</span>

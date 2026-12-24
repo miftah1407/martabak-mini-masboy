@@ -8,8 +8,14 @@
 <div class="grid-katalog">
     @foreach ($menus as $m)
         <div class="card-katalog" data-q="{{ strtolower($m->nama_menu . ' ' . $m->deskripsi) }}">
-            <div class="foto">FOTO MENU</div>
-            <div class="isi">
+<div class="foto" style="overflow:hidden">
+    @if ($m->gambar_url)
+        <img src="{{ $m->gambar_url }}" alt="{{ $m->nama_menu }}" loading="lazy"
+             style="width:100%;height:100%;object-fit:cover;display:block">
+    @else
+        FOTO MENU
+    @endif
+</div>            <div class="isi">
                 <b>{{ $m->nama_menu }}</b>
                 <p>{{ $m->deskripsi }}</p>
                 <div class="bawah">

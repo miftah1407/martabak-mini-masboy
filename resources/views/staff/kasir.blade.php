@@ -1,6 +1,11 @@
 @extends('layouts.app')
 @section('title', 'Kasir')
 @section('content')
+<style>
+    .ph.ada-gambar::after{content:none !important;display:none !important}
+    .ph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+</style>
+@php $rp = fn ($n) => \App\Support\Fmt::rp($n); @endphp
 @include('partials.judul', ['judul' => 'Kasir'])
 
 <div class="kasir">
@@ -19,7 +24,9 @@
                 <div class="card-menu f-item {{ $m->stok < 1 ? 'habis' : '' }}" data-id="{{ $m->id }}"
                      data-nama="{{ $m->nama_menu }}" data-harga="{{ $m->harga }}" data-stok="{{ $m->stok }}"
                      data-q="{{ strtolower($m->nama_menu) }}" data-low="{{ $m->stok < config('masboy.stok_menipis') ? 1 : 0 }}">
-                    <div class="ph"></div>
+                    <div class="ph {{ $m->gambar_url ? 'ada-gambar' : '' }}">
+    @if ($m->gambar_url)<img src="{{ $m->gambar_url }}" alt="{{ $m->nama_menu }}" loading="lazy">@endif
+</div>
                     <button type="button" class="heart" aria-label="Favorit">♡</button>
                     <b>{{ $m->nama_menu }}</b>
                     <div>{{ \App\Support\Fmt::rp($m->harga) }}</div>
