@@ -1,27 +1,42 @@
+
 *.log
 .DS_Store
+Thumbs.db
+
+# Environment files
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
-/.codex
-/.cursor/
-/.idea
-/.nova
-/.phpunit.cache
-/.vscode
-/.zed
-/auth.json
+.env.*
+!.env.example
+
+# Laravel
+/vendor
 /node_modules
 /public/build
-/public/fonts-manifest.dev.json
 /public/hot
 /public/storage
 /storage/*.key
 /storage/pail
-/vendor
+/bootstrap/cache/*.php
+
+# Laravel development files
+.phpunit.result.cache
+.phpunit.cache
+.phpactor.json
 _ide_helper.php
 Homestead.json
 Homestead.yaml
-Thumbs.db
+
+# IDE and editor
+/.idea
+/.nova
+/.vscode
+/.zed
+/.cursor/
+/.codex
+
+# Authentication
+/auth.json
+
+# Temporary files
+npm-debug.log
+yarn-error.log
